@@ -3,7 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Campeonatos Fakiu 2027</title>
+  <title>Fakiu 2027</title>
+
+  <!-- Configuración de App nativa para Android e iPhone -->
+  <meta name="application-name" content="Fakiu 2027" />
+  <meta name="apple-mobile-web-app-title" content="Fakiu 2027" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#14532d" />
+
+  <!-- Ícono vectorial para pestaña del navegador y Android -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23166534'/%3E%3Cstop offset='100%25' stop-color='%2314532d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cellipse cx='256' cy='410' rx='145' ry='36' fill='%2322c55e' opacity='0.35'/%3E%3Cellipse cx='240' cy='408' rx='46' ry='14' fill='%23052e16'/%3E%3Crect x='234' y='96' width='12' height='314' rx='6' fill='%23ffffff'/%3E%3Cpolygon points='246,104 396,154 246,204' fill='%23facc15'/%3E%3Ccircle cx='316' cy='386' r='34' fill='%23ffffff'/%3E%3Ccircle cx='306' cy='378' r='3' fill='%23cbd5e1'/%3E%3Ccircle cx='322' cy='376' r='3' fill='%23cbd5e1'/%3E%3Ccircle cx='314' cy='390' r='3' fill='%23cbd5e1'/%3E%3Ccircle cx='328' cy='388' r='3' fill='%23cbd5e1'/%3E%3C/svg%3E" />
+
+  <!-- Ícono PNG generado dinámicamente para Pantalla de Inicio en iPhone (Apple Touch Icon) -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
+
   <style>
     html, body {
       margin: 0;
@@ -27,5 +42,63 @@
     src="https://script.google.com/macros/s/AKfycbzJwcbUJRlB8E2WSBJrs60guASxr2eXyo9-MecexRDlVnda8CX4T3s9aOvYV-G0bDWCMA/exec"
     allow="fullscreen">
   </iframe>
+
+  <script>
+    // Genera un PNG de 512x512 en memoria para iOS (Safari no soporta SVG como apple-touch-icon)
+    (function generateAppleIcon() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      // Fondo verde fairway degradado
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0, '#166534');
+      grad.addColorStop(1, '#14532d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Green claro en la base
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(256, 412, 155, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hoyo oscuro
+      ctx.fillStyle = '#052e16';
+      ctx.beginPath();
+      ctx.ellipse(236, 410, 48, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Asta blanca
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(230, 92, 12, 320);
+
+      // Bandera dorada
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.moveTo(242, 100);
+      ctx.lineTo(398, 152);
+      ctx.lineTo(242, 204);
+      ctx.closePath();
+      ctx.fill();
+
+      // Pelota de golf blanca con sombra y hoyuelos
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(320, 386, 36, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#cbd5e1';
+      [[309, 377], [325, 375], [317, 389], [332, 388], [312, 398]].forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const link = document.getElementById('apple-touch-icon');
+      if (link) link.href = canvas.toDataURL('image/png');
+    })();
+  </script>
 </body>
 </html>
